@@ -156,3 +156,5 @@ html{-webkit-text-size-adjust:100%}body{overflow-wrap:break-word}.nav-right{gap:
 .guide-all{margin:24px 0 0;text-align:center}
 .guide-all a{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .guide-all a:hover{opacity:.8}
+
+.problem .blue,.model .blue{color:#a8bcff}
