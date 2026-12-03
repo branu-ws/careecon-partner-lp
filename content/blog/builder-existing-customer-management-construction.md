@@ -7,7 +7,6 @@ category: パートナー営業
 group: 業種別の提案
 tags: [顧客管理, 工務店, リフォーム, 過去顧客, 建設DX]
 slug: builder-existing-customer-management-construction
-draft: true
 ---
 
 工務店やリフォーム会社が過去に工事をした顧客の情報を整理しておくと、点検や次の工事の提案につなげやすくなります。連絡のタイミングを逃さないためには、顧客の情報と工事の履歴を、一か所で見られる状態にしておくことが基本です。

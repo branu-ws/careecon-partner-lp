@@ -7,7 +7,6 @@ category: パートナー営業
 group: 提案の進め方
 tags: [CRM, SFA, 案件管理, 見込管理, 提案]
 slug: crm-sfa-project-management-difference-construction
-draft: true
 ---
 
 CRMは顧客との関係、SFAは営業活動の進み具合、案件管理は受注した案件の進行を見るためのもので、見る対象が異なります。建設会社に提案するときは、用語の違いを説明するより、相手が何を見たいかから話すほうが伝わりやすくなります。

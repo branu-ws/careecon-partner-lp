@@ -7,7 +7,6 @@ category: パートナー営業
 group: 業種別の提案
 tags: [CRM, SFA, 販売店, 建設SaaS, 代理店募集]
 slug: crm-sfa-reseller-construction-expansion
-draft: true
 ---
 
 CRMやSFAなどの営業支援ツールを扱う販売店が建設業向けを加えるときは、既存商材では応えにくい、受注後の工事の数字までつなげて見たいという要望に対応できる点が、提案の幅を広げます。一般的な営業支援ツールは、営業の情報の管理が中心だからです。

@@ -7,7 +7,6 @@ category: 建設DX
 group: 原価・見積・日報などの業務解説
 tags: [見込管理, 案件管理, 顧客管理, 建設DX, Excel]
 slug: construction-lead-management-excel-limits
-draft: true
 ---
 
 建設会社の見込み案件管理は、案件の数が増えて担当者が複数になった時点で、Excelや個人のメモだけでは追いきれなくなります。困りはじめたら、まず管理する項目をそろえ、更新する人と見る人を決めることが先です。
