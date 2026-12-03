@@ -1,8 +1,8 @@
 ---
 title: 建設AXとは？DXとの違いと中小建設会社が取り組むときの考え方
-seo_title: 建設AXとは DXとの違いと中小建設会社の取り組み方｜CAREECON Plus
+seo_title: 建設AXとは DXとの違いと中小建設会社の進め方｜CAREECON Plus
 date: 2026-11-14 00:10
-updated: 2026-11-17
+updated: 2026-12-03
 summary: 建設AXとは、AIを中核技術として建設業の業務プロセスや経営の意思決定を変革していく取り組みです。DXとの違い、注目される背景、日報や工程表などで変わる業務の例、中小建設会社が最初に確認したいことを分かりやすく解説します。
 slug: what-is-construction-ax
 category: 建設DX
