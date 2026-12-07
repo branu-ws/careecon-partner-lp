@@ -59,3 +59,10 @@
   .page-webinar .wb-spec>div{grid-template-columns:92px minmax(0,1fr)}
   .page-webinar .webinar-form-card{padding:34px 20px 28px}
 }
+.page-webinar .wb-preferred{border:0;margin:0;padding:0;min-width:0}
+.page-webinar .wb-preferred legend{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:0;font-size:15px;font-weight:700;margin-bottom:7px}
+.page-webinar .wb-preferred legend span{font-size:12px;color:var(--bl);background:#edf2ff;padding:2px 6px;border-radius:3px}
+.page-webinar .wb-preferred-note{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 10px}
+.page-webinar .wb-preferred-row{margin-bottom:10px}
+.page-webinar .wb-preferred-row label{font-size:14px}
+.page-webinar .wb-preferred-row input{width:100%;min-height:47px}
