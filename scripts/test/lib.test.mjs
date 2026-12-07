@@ -294,3 +294,16 @@ test('webinarPage: start を過ぎた日程は表示・選択肢から除かれ�
   assert.doesNotMatch(allPast, /name="session"/);
   assert.match(allPast, /お申し込み後、担当者よりメールでご案内/);
 });
+
+test('webinarPage: preferredDates を指定すると、日程選択の代わりに受講希望日の第1〜第3候補（第1候補のみ必須）が出る', () => {
+  const site = { siteUrl: 'https://x.example', gaId: '' };
+  const page = webinarPage({ site, config: { sessions: [{ label: '2099年1月1日（木）10:00〜', start: '2099-01-01T10:00:00+09:00' }], preferredDates: 3 } });
+  assert.doesNotMatch(page, /name="session"/);
+  assert.match(page, /name="candidate1" step="1800" data-candidate required/);
+  assert.match(page, /name="candidate2" step="1800" data-candidate>/);
+  assert.match(page, /name="candidate3" step="1800" data-candidate>/);
+  assert.match(page, /第1候補 <span>必須<\/span>/);
+  assert.match(page, /第2候補 <em>任意<\/em>/);
+  const two = webinarPage({ site, config: { preferredDates: 2 } });
+  assert.doesNotMatch(two, /name="candidate3"/);
+});

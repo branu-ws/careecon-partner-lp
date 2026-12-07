@@ -289,10 +289,15 @@ export function webinarPage({ site, config = {}, now = new Date() }) {
     .filter((s) => s.label && !(Date.parse(s.start) <= now.getTime()));
   const startAttr = (s) => (Number.isNaN(Date.parse(s.start)) ? '' : ` data-start="${esc(s.start)}"`);
   const agenda = (config.agenda || []).filter((a) => a && a.title);
-  const sessionField = sessions.length
+  // preferredDates（候補日の数。1〜3）を設定すると、日程選択の代わりに「受講希望日 第1〜第3候補」の入力欄を出す（第1候補のみ必須）
+  const preferredCount = Math.min(3, Math.max(0, Number(config.preferredDates) || 0));
+  const preferredField = preferredCount
+    ? `<fieldset class="field wb-preferred"><legend>受講希望日 <span>第1候補は必須</span></legend><p class="wb-preferred-note">ご都合のよい日時を、第${preferredCount}候補までご入力ください。ご希望をもとに、担当者よりメールで開催日時をご案内します。</p>${Array.from({ length: preferredCount }, (_, i) => `<div class="wb-preferred-row"><label for="wb-candidate${i + 1}">第${i + 1}候補${i === 0 ? ' <span>必須</span>' : ' <em>任意</em>'}</label><input type="datetime-local" id="wb-candidate${i + 1}" name="candidate${i + 1}" step="1800" data-candidate${i === 0 ? ' required' : ''}></div>`).join('')}</fieldset>`
+    : '';
+  const sessionField = preferredCount ? preferredField : sessions.length
     ? `<div class="field"><label for="wb-session">参加希望日程 <span>必須</span></label><select id="wb-session" name="session" required><option value="" selected disabled>選択してください</option>${sessions.map((s) => `<option value="${esc(s.label)}"${startAttr(s)}>${esc(s.label)}</option>`).join('')}</select></div>`
     : '';
-  const dateHtml = sessions.length ? sessions.map((s) => `<span${startAttr(s)}>${esc(s.label)}</span>`).join('') : '<span>お申し込み後、担当者よりメールでご案内</span>';
+  const dateHtml = preferredCount ? '<span>ご希望の日時をお伺いし、担当者よりメールでご案内</span>' : sessions.length ? sessions.map((s) => `<span${startAttr(s)}>${esc(s.label)}</span>`).join('') : '<span>お申し込み後、担当者よりメールでご案内</span>';
   const agendaHtml = agenda.length
     ? `<section class="wb-agenda" aria-labelledby="wb-agenda"><h2 id="wb-agenda"><span>AGENDA</span>説明会の内容</h2><ol>${agenda.map((a) => `<li><b>${esc(a.title)}</b>${a.text ? `<p>${esc(a.text)}</p>` : ''}</li>`).join('')}</ol></section>`
     : '';

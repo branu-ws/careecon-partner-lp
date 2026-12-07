@@ -25,6 +25,11 @@
       email: 'entry.1898201693',     // メールアドレス
       phone: 'entry.144224815',     // 電話番号
       session: 'entry.1777074776',   // 参加希望日程（日程選択を使う場合のみ）
+      // 受講希望日 第1〜第3候補。Googleフォームに候補日の質問（記述式）を作ったら、その entry.数字 を入れる。
+      // 未設定にすると、候補日を「ご質問・ご要望」の先頭にまとめて送る
+      candidate1: 'entry.1075258489',  // 受講希望日 第1候補
+      candidate2: 'entry.93651421',    // 受講希望日 第2候補
+      candidate3: 'entry.1030229318',  // 受講希望日 第3候補
       question: 'entry.16773318'   // ご質問・ご要望（任意）
     }
   };
@@ -38,6 +43,10 @@
     phone: '電話番号の形式をご確認ください。',
     consent: 'プライバシーポリシーへの同意が必要です。チェックを入れてください。',
     network: '送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。'
+  };
+  var CANDIDATE_MSG = {
+    first: '受講希望日の第1候補を入力してください。',
+    past: '受講希望日は、現在より先の日時を入力してください。'
   };
   var LABELS = { company: '会社名', position: '役職', name: 'お名前', email: 'メールアドレス', phone: '電話番号' };
 
@@ -65,13 +74,42 @@
     if (!/^https:\/\/docs\.google\.com\/forms\/d\/e\/[^/]+\/formResponse/.test(CONFIG.formUrl)) return false;
     return Object.keys(CONFIG.entries).every(function (k) {
       if (k === 'session' && !hasSession) return true;
-      if (k === 'question') return true; // 任意項目。未設定なら送らない
+      if (/^candidate\d$/.test(k)) return !CONFIG.entries[k] || /^entry\.\d+$/.test(CONFIG.entries[k]); // 任意。未設定なら質問欄にまとめる
+      if (k === 'question') return !hasCandidates() || /^entry\.\d+$/.test(CONFIG.entries.question) || /^entry\.\d+$/.test(CONFIG.entries.candidate1 || ''); // 任意項目。候補日をまとめて送るときは必要
       return /^entry\.\d+$/.test(CONFIG.entries[k]);
     });
   }
 
+  var WEEK = ['日', '月', '火', '水', '木', '金', '土'];
+  // datetime-local の値（2026-12-15T14:00）を「12月15日（火）14:00〜」の形にする
+  function formatCandidate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(value || '');
+    if (!m) return '';
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return (+m[2]) + '月' + (+m[3]) + '日（' + WEEK[d.getDay()] + '）' + m[4] + ':' + m[5] + '〜';
+  }
+  function candidateTime(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(value || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : NaN;
+  }
+  // 候補日の入力欄に、いまより先の日時しか選べないよう min を設定する（閲覧時の時刻）
+  function setCandidateMin() {
+    var els = document.querySelectorAll('[data-candidate]');
+    if (!els.length) return;
+    var n = new Date();
+    var pad = function (x) { return (x < 10 ? '0' : '') + x; };
+    var min = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate()) + 'T' + pad(n.getHours()) + ':' + pad(n.getMinutes());
+    for (var i = 0; i < els.length; i++) els[i].setAttribute('min', min);
+  }
+  setCandidateMin();
+
   function collect(form) {
     var v = {};
+    ['candidate1', 'candidate2', 'candidate3'].forEach(function (k) {
+      var el = form.elements[k];
+      v[k] = el ? formatCandidate(el.value) : '';
+      v[k + 'Raw'] = el ? String(el.value || '') : '';
+    });
     ['company', 'department', 'position', 'name', 'email', 'phone', 'session', 'question'].forEach(function (k) {
       var el = form.elements[k];
       v[k] = el ? String(el.value || '').trim() : '';
@@ -86,8 +124,17 @@
     var digits = v.phone.replace(/[^0-9０-９]/g, '');
     if (digits.length < 9 || digits.length > 15) return MESSAGES.phone;
     if (hasSession && !v.session) return MESSAGES.session;
+    if (hasCandidates(null)) {
+      if (!v.candidate1) return CANDIDATE_MSG.first;
+      var keys = ['candidate1', 'candidate2', 'candidate3'];
+      for (var j = 0; j < keys.length; j++) {
+        if (v[keys[j] + 'Raw'] && !(candidateTime(v[keys[j] + 'Raw']) > Date.now())) return CANDIDATE_MSG.past;
+      }
+    }
     return null;
   }
+
+  function hasCandidates() { return !!document.querySelector('[data-candidate]'); }
 
   function msgEl(form) { return form.querySelector('[data-form-msg]'); }
   function showError(form, text) { var el = msgEl(form); el.textContent = text; el.hidden = false; }
@@ -109,7 +156,21 @@
     body.append(CONFIG.entries.email, v.email);
     body.append(CONFIG.entries.phone, v.phone);
     if (hasSession) body.append(CONFIG.entries.session, v.session);
-    if (v.question && /^entry\.\d+$/.test(CONFIG.entries.question)) body.append(CONFIG.entries.question, v.question);
+    var cands = [v.candidate1, v.candidate2, v.candidate3];
+    var separate = /^entry\.\d+$/.test(CONFIG.entries.candidate1 || '');
+    var note = v.question;
+    if (separate) {
+      cands.forEach(function (c, i) {
+        var key = CONFIG.entries['candidate' + (i + 1)];
+        if (c && /^entry\.\d+$/.test(key || '')) body.append(key, c);
+      });
+    } else if (cands.some(Boolean)) {
+      // 候補日専用の質問が未設定のときは、「ご質問・ご要望」の先頭にまとめて送る
+      var lines = [];
+      cands.forEach(function (c, i) { if (c) lines.push('第' + (i + 1) + '候補: ' + c); });
+      note = '【受講希望日】' + lines.join(' / ') + (v.question ? '\n' + v.question : '');
+    }
+    if (note && /^entry\.\d+$/.test(CONFIG.entries.question)) body.append(CONFIG.entries.question, note);
     // no-cors: 応答は読めない（opaque）。通信自体が成功すれば resolve される
     return fetch(CONFIG.formUrl, {
       method: 'POST',
