@@ -222,8 +222,8 @@ test('thanksPage: noindex・完了文言・GA発火は送信直後の1回だけ�
 test('LPのSEO: H1に検索語・FAQの構造化データ・llms.txt・robots', async () => {
   const html = await fs.readFile(new URL('../../index.html', import.meta.url), 'utf8');
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, 'H1は1つ');
-  assert.match(html, /<h1 class="hero-label">建設DXの代理店・販売パートナー募集<\/h1>/);
-  assert.match(html, /<title>建設DXの代理店・販売パートナー募集｜CAREECON Plus（キャリコンプラス）<\/title>/);
+  assert.match(html, /<h1 class="hero-label">建設業向けSaaSの代理店・販売パートナー募集<\/h1>/);
+  assert.match(html, /<title>建設業向けSaaSの代理店・販売パートナー募集｜CAREECON Plus（キャリコンプラス）<\/title>/);
   assert.match(html, /新しい収益機会/, 'キャッチコピーは残す');
   assert.doesNotMatch(html, /3,000社突破/, '導入社数は「3,000社以上」に統一');
   const faq = extractFaq(html);

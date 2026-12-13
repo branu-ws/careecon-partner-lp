@@ -85,7 +85,7 @@ CAREECON Plusは、見積・請求書や案件別の収支などの経営管理�
 ## 関連記事
 
 - [紹介型と代理販売型 どちらを選ぶか 向いている会社の見分け方](../referral-vs-reseller-partner-choice/)
-- [建設業向けの代理店募集を探すときの比較ポイント 問い合わせ前に整理したいこと](../construction-agency-recruitment-comparison/)
+- [建設業向け代理店募集の比較方法とは？探し方と、問い合わせ前に整理したいこと](../construction-agency-recruitment-comparison/)
 - [ITツールの販売店・IT導入支援事業者が建設業向けを扱うときの考え方](../it-reseller-construction-saas-partner/)
 
 ## 参考情報
