@@ -18,6 +18,9 @@
 | 代理販売とは | /blog/reseller-sales-model-construction-saas/ | 表示なし | 2026-12-13 公開 |
 | 代理店契約 確認項目 | /blog/agency-contract-checklist-construction-saas/ | 表示なし | 2026-12-13 公開 |
 | 代理店 サポート体制 | /blog/agency-support-system-checklist-construction/ | 表示なし | 2026-12-13 公開 |
+| 建設 AI 代理店募集 | /blog/construction-ai-tool-reseller-recruitment/ | 表示なし | 2026-12-13 公開 |
+| AIツール 販売代理店 | /blog/construction-ai-tool-reseller-recruitment/ | 表示なし | 2026-12-13 公開 |
+| AI商材 代理店 | /blog/ai-product-partner-general-vs-industry-ai/、/blog/construction-ai-tool-agency-cautions/ | 表示なし | |
 
 ## 見方
 - 表示が少ない語は、1回の検索で順位が大きく動く。週ごとの増減ではなく、数週間の傾向で判断する。
