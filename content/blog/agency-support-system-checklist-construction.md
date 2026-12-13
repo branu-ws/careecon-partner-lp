@@ -91,7 +91,7 @@ CAREECON Plusは、建設業向けの経営管理と施工管理を一つにま�
 ## 関連記事
 
 - [SaaS代理店募集は報酬率だけで選ばない 契約前に確認したい7つのポイント](../saas-partner-selection/)
-- [建設業向けの代理店募集とは？探し方と比較ポイント、問い合わせ前に整理したいこと](../construction-agency-recruitment-comparison/)
+- [建設業向け代理店募集の比較方法とは？探し方と、問い合わせ前に整理したいこと](../construction-agency-recruitment-comparison/)
 - [建設DXツールの代理店になるには？始め方の流れと、応募前に準備したいこと](../construction-dx-agency-how-to-become/)
 
 ## 参考情報

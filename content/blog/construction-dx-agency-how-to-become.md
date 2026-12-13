@@ -24,7 +24,7 @@ tags: [建設DX, 代理店募集, 代理店の始め方, 紹介型, 代理販売
 5. 社内で、営業に割ける時間と担当者を決めて承認を得る
 6. 契約を結び、勉強会や研修で商材を理解してから提案を始める
 
-募集の探し方は[建設業向けの代理店募集とは？探し方と比較ポイント、問い合わせ前に整理したいこと](../construction-agency-recruitment-comparison/)で、始めてから最初の3か月の動き方は[建設業向け代理店の始め方 最初の3か月の進め方](../construction-agency-first-steps/)で解説しています。
+募集の探し方は[建設業向け代理店募集の比較方法とは？探し方と、問い合わせ前に整理したいこと](../construction-agency-recruitment-comparison/)で、始めてから最初の3か月の動き方は[建設業向け代理店の始め方 最初の3か月の進め方](../construction-agency-first-steps/)で解説しています。
 
 ## 応募前に準備したいこと
 
@@ -83,7 +83,7 @@ CAREECON Plusは、建設業向けの経営管理と施工管理を一つにま�
 ## 関連記事
 
 - [建設業向け代理店の始め方 最初の3か月の進め方](../construction-agency-first-steps/)
-- [建設業向けの代理店募集とは？探し方と比較ポイント、問い合わせ前に整理したいこと](../construction-agency-recruitment-comparison/)
+- [建設業向け代理店募集の比較方法とは？探し方と、問い合わせ前に整理したいこと](../construction-agency-recruitment-comparison/)
 - [建設DXツールの代理店 本部のサポート体制で確認したい8つのこと](../agency-support-system-checklist-construction/)
 
 ## 参考情報
