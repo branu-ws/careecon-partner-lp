@@ -107,21 +107,21 @@ function ctaBand(rootRel) {
 </section>`;
 }
 
-function tagList(meta) {
-  const items = [...(meta.category ? [`<li class="chip chip-cat">${esc(meta.category)}</li>`] : []), ...meta.tags.filter((t) => t !== meta.category).map((t) => `<li class="chip">${esc(t)}</li>`)];
+function tagList(meta, max = Infinity) {
+  const items = [...(meta.category ? [`<li class="chip chip-cat">${esc(meta.category)}</li>`] : []), ...meta.tags.filter((t) => t !== meta.category).map((t) => `<li class="chip">${esc(t)}</li>`)].slice(0, max);
   return items.length ? `<ul class="chips">${items.join('')}</ul>` : '';
 }
 
-function card(meta, rootRel, level = 2) {
+function card(meta, rootRel, level = 2, { compact = false } = {}) {
   const href = `${rootRel}blog/${meta.slug}/`;
   const thumb = meta.coverFile ? `<a class="card-thumb" href="${href}" tabindex="-1" aria-hidden="true"><img src="${rootRel}blog/${meta.slug}/${esc(meta.coverFile)}" alt="" loading="lazy" decoding="async"${meta.coverW && meta.coverH ? ` width="${meta.coverW}" height="${meta.coverH}"` : ''}></a>` : '';
   return `<li class="card">
   ${thumb}
   <div class="card-body">
-    <p class="meta"><time datetime="${ymdJst(meta.published)}">${jaDate(meta.published)}</time></p>
+    <p class="meta">${compact && meta.modified && ymdJst(meta.modified) !== ymdJst(meta.published) ? `<time datetime="${ymdJst(meta.modified)}">更新 ${jaDate(meta.modified)}</time>` : `<time datetime="${ymdJst(meta.published)}">${jaDate(meta.published)}</time>`}</p>
     <h${level} class="card-title"><a href="${href}">${esc(meta.title)}</a></h${level}>
     <p class="card-desc">${esc(meta.description)}</p>
-    ${tagList(meta)}
+    ${tagList(meta, compact ? 2 : Infinity)}
   </div>
 </li>`;
 }
@@ -138,8 +138,21 @@ export function blogIndexPage({ site, articles }) {
   const nav = shown.length > 1
     ? `<nav class="guide-jump" aria-label="テーマ別に探す"><p class="guide-jump-title">テーマ別に探す</p><ul>${shown.map((g, i) => `<li><a href="#${groupAnchor(g.name)}"><span class="gj-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="gj-body"><span class="gj-name">${esc(g.name)}</span>${g.lead ? `<span class="gj-lead">${esc(g.lead)}</span>` : ''}</span><span class="gj-count">${g.items.length}<small>本</small></span></a></li>`).join('')}</ul></nav>`
     : '';
+  const INITIAL = 6; // 各テーマで最初に見せる記事数。残りは折りたたみ（HTMLには全件を残す）
+  const cardsOf = (items) => items.map((a) => card(a, rootRel, 3, { compact: true })).join('\n');
+  const section = (g) => {
+    const head = g.items.slice(0, INITIAL);
+    const more = g.items.slice(INITIAL);
+    return `<section class="guide-section" aria-labelledby="${groupAnchor(g.name)}"><h2 class="guide-section-title" id="${groupAnchor(g.name)}">${esc(g.name)}<span class="guide-section-count">${g.items.length}本</span></h2>${g.lead ? `<p class="guide-section-lead">${esc(g.lead)}</p>` : ''}<ul class="cards">\n${cardsOf(head)}\n</ul>${more.length ? `<details class="guide-more"><summary><span class="gm-open">このテーマの記事をすべて見る（残り${more.length}本）</span><span class="gm-close">閉じる</span></summary><ul class="cards">\n${cardsOf(more)}\n</ul></details>` : ''}</section>`;
+  };
+  // 新着・更新: 公開日・更新日のうち新しい方で並べた上位5件
+  const latestAt = (a) => (a.modified && a.modified > a.published ? a.modified : a.published);
+  const latest = [...articles].sort((a, b) => latestAt(b) - latestAt(a)).slice(0, 5);
+  const latestHtml = latest.length
+    ? `<section class="guide-latest" aria-labelledby="guide-latest-title"><h2 id="guide-latest-title" class="guide-latest-title">新着・更新の記事</h2><ul>${latest.map((a) => `<li><time datetime="${ymdJst(latestAt(a))}">${jaDate(latestAt(a))}${a.modified && a.modified > a.published ? '<span class="gl-tag">更新</span>' : '<span class="gl-tag gl-new">新着</span>'}</time><a href="${rootRel}blog/${a.slug}/">${esc(a.title)}</a></li>`).join('')}</ul></section>`
+    : '';
   const list = articles.length
-    ? nav + shown.map((g, i) => `<section class="guide-section" aria-labelledby="${groupAnchor(g.name)}"><h2 class="guide-section-title" id="${groupAnchor(g.name)}">${esc(g.name)}</h2>${g.lead ? `<p class="guide-section-lead">${esc(g.lead)}</p>` : ''}<ul class="cards">\n${g.items.map((a) => card(a, rootRel, 3)).join('\n')}\n</ul></section>`).join('\n')
+    ? latestHtml + nav + shown.map(section).join('\n')
     : '<p class="empty">記事を準備中です。公開までしばらくお待ちください。</p>';
   const body = `<main class="container">
   <nav class="breadcrumb" aria-label="パンくずリスト"><a href="${rootRel}">ホーム</a><span aria-hidden="true">›</span><span aria-current="page">パートナー検討ガイド</span></nav>
