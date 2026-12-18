@@ -2,7 +2,7 @@
 title: BRANU AXISとは？建設AXを推進するAI戦略プロジェクトの内容
 seo_title: BRANU AXISとは 建設AXを推進するAI戦略プロジェクトの内容｜CAREECON Plus
 date: 2026-11-14 00:20
-updated: 2026-11-17
+updated: 2026-12-18
 summary: BRANU AXISとは、BRANUが2026年9月に発表した建設AXを推進するAI戦略プロジェクトです。4つの取り組み、建設AIコア「BRANU BRAIN」、AIエージェント、建設AXの進化の4段階を整理し、提案側が押さえたい点も解説します。
 slug: branu-axis-construction-ax
 category: 建設DX
@@ -81,6 +81,14 @@ BRANU AXISは、AI機能がCAREECON Plusの各機能と一体で提供される�
 
 「日報や報告書の作成にどれくらい時間がかかっていますか」「工程表は見積をもとに作っていますか」と聞くと、AI機能が合うかどうかを話しやすくなります。質問の考え方は[建設業のお客様に何を聞けばいい DX提案につながる5つの質問](../construction-dx-sales-questions/)も参考にしてください。
 
+## AIツールを扱う側の方へ
+
+建設AIや建設AXの商材を取引先への新しい提案として扱うことを検討している方は、代理店として始める前の確認点と、提案の進め方を先に確認すると判断しやすくなります。
+
+- [建設業向けAIツールの代理店 始める前に知っておきたい期待と注意点](../construction-ai-tool-agency-cautions/)
+- [建設業向けAIツールの販売代理店募集を探すときの確認点 AI商材ならではの見方](../construction-ai-tool-reseller-recruitment/)
+- [建設業向けAIツールの提案の進め方 ヒアリングからデモ、導入後まで](../construction-ai-tool-proposal-flow/)
+
 ## よくある質問
 
 ### BRANU AXISとは何ですか
@@ -97,7 +105,7 @@ CAREECON Platformを通じて得られる建設事業のデータや知見を蓄
 
 ## 制度の資料をご覧になりたい方へ
 
-建設会社へのDX提案を、新しい事業の柱として検討している方は、パートナー資料で提携モデルと支援内容を確認してみませんか。
+建設AIや建設AXの商材を、取引先への新しい提案として扱うことを検討している方は、パートナー資料で提携モデルと本部の支援内容を確認してみませんか。
 
 [パートナー制度の資料を請求する](../../#request)
 

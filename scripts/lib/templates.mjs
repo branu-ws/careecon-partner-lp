@@ -178,7 +178,7 @@ ${ctaBand(rootRel)}`;
       })),
     },
   ];
-  return layout({ site, rootRel, title, description, canonicalRel: 'blog/', ogImage: imageUrl(site, 'assets/images/og-image.jpg'), jsonld, noindex: articles.length === 0, body, bodyClass: 'page-blog' });
+  return layout({ site, rootRel, title, description, canonicalRel: 'blog/', ogImage: imageUrl(site, 'assets/images/og-image.jpg'), jsonld, noindex: articles.length === 0, body, bodyClass: 'page-blog', scripts: `<script src="${rootRel}assets/js/cta-track.js" defer></script>` });
 }
 
 export function articlePage({ site, article, html, headings, related }) {
@@ -245,7 +245,7 @@ ${ctaBand(rootRel)}`;
         ],
       }]
     : [];
-  return layout({ site, rootRel, title, description, canonicalRel: rel, ogImage, ogType: 'article', jsonld: [posting, ...crumbs, ...faqLd], body, bodyClass: 'page-article' });
+  return layout({ site, rootRel, title, description, canonicalRel: rel, ogImage, ogType: 'article', jsonld: [posting, ...crumbs, ...faqLd], body, bodyClass: 'page-article', scripts: `<script src="${rootRel}assets/js/cta-track.js" defer></script>` });
 }
 
 /** 固定ページ（プライバシーポリシーなど）。content/pages/*.md から生成 */
@@ -285,7 +285,7 @@ export function thanksPage({ site, articles = [] }) {
   </div>
 </main>`;
   // フォーム送信直後の1回だけ、GA4に generate_lead を送る（直接アクセス・再読み込みでは送らない）
-  const scripts = `<script>(function(){try{var t=sessionStorage.getItem('careecon_lead');if(!t)return;sessionStorage.removeItem('careecon_lead');if(window.gtag)window.gtag('event','generate_lead',{form_type:t});}catch(e){}})();</script>`;
+  const scripts = `<script>(function(){try{var t=sessionStorage.getItem('careecon_lead');if(!t)return;sessionStorage.removeItem('careecon_lead');var f=null;try{f=sessionStorage.getItem('careecon_from');sessionStorage.removeItem('careecon_from');}catch(e){}var p={form_type:t};if(f)p.lead_source_article=f;if(window.gtag)window.gtag('event','generate_lead',p);}catch(e){}})();</script>`;
   return layout({ site, rootRel, title, description, canonicalRel: 'thanks/', ogImage: imageUrl(site, 'assets/images/og-image.jpg'), noindex: true, body, bodyClass: 'page-thanks', scripts });
 }
 
