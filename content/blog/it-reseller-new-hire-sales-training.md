@@ -7,7 +7,6 @@ slug: it-reseller-new-hire-sales-training
 category: パートナー営業
 group: 提案の進め方
 tags: [新人営業, 営業育成, OJT, IT商社, 小規模事業者]
-draft: true
 ---
 
 IT商社の新人営業を育てる近道は、商品の知識だけでなく、顧客の業務を理解させることです。担当する小規模事業者を訪問し、業務の困りごとを聞く経験を、上司の同行と商材の研修で支えるOJTが基本になります。

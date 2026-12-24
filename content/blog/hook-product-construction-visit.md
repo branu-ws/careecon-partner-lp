@@ -2,7 +2,7 @@
 title: フック商材とは？建設会社への訪問口実になる商材の選び方 5つの条件
 seo_title: フック商材とは 建設会社への訪問口実になる選び方5条件｜CAREECON Plus
 date: 2026-11-17 00:10
-updated: 2026-12-10
+updated: 2026-12-24
 summary: フック商材とは、顧客に会いに行く理由をつくるための商材です。建設会社の既存顧客への訪問口実として使える商材の選び方を、悩みの明確さや導入の軽さなど5つの条件で整理し、中小建設会社に向く商材の例も、営業担当者や経営者向けに解説します。
 slug: hook-product-construction-visit
 category: パートナー営業
@@ -108,6 +108,7 @@ CAREECON Plusの販売パートナーには、見込み顧客を紹介する紹�
 - [休眠顧客・優先度の低い顧客に会いに行く理由をつくる 建設会社への定期フォローの提案ネタ](../dormant-customers-follow-up-construction/)
 - [建設業向け代理店の始め方 最初の3か月の進め方](../construction-agency-first-steps/)
 - [従業員5〜20人の建設会社にITツールは売れる？ 規模・課題・運用体制の見極め方](../small-construction-company-it-fit-checklist/)
+- [ドアノック商材とは 新人営業が小規模事業者を訪問するきっかけになる商材の選び方【IT商社向け】](../it-reseller-door-knock-tool-new-hire/)
 
 ## 参考情報
 

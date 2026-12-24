@@ -2,7 +2,7 @@
 title: 工事台帳とは？書き方・項目例と、Excel管理で困りやすい点
 seo_title: 工事台帳とは 書き方・記入例・Excelの項目｜CAREECON Plus
 date: 2026-11-05 00:10
-updated: 2026-11-28
+updated: 2026-12-24
 summary: 工事台帳とは、工事ごとの契約金額と原価を記録し、利益を確認するための台帳です。基本の項目、書き方と記入例、Excelや手書きで作るときのポイント、管理で困りやすい点とシステム化の目安を解説します。
 slug: construction-ledger-basics
 category: 建設DX
@@ -140,6 +140,7 @@ CAREECON Plusは、経営管理と施工管理を一つにまとめた建設業�
 - [建設業の原価管理・粗利管理とは](../construction-cost-management/)
 - [施工管理と経営管理の違い](../construction-vs-business-management/)
 - [建設業のお客様に何を聞けばいい DX提案につながる5つの質問](../construction-dx-sales-questions/)
+- [工事台帳を手書きで作る方法 様式の例と書き方の手順、手書きで続けるときの限界](../construction-ledger-handwritten/)
 
 ## 参考情報
 

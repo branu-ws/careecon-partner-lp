@@ -2,7 +2,7 @@
 title: 土木工事の見積書の書き方 項目と内訳の例、作成でつまずきやすい点
 seo_title: 土木工事の見積書の書き方 項目と内訳の例｜CAREECON Plus
 date: 2026-11-26 01:10
-updated: 2026-12-03
+updated: 2026-12-24
 summary: 土木工事の見積書は、工種ごとの数量と単価を積み上げ、諸経費を加えて作ります。見積書に載せる項目と内訳の例、作成の手順、数量の拾い漏れや範囲のずれなど、つまずきやすい点を、土木工事を請け負う会社向けに解説します。
 slug: civil-engineering-estimate-writing
 category: 建設DX
@@ -92,6 +92,7 @@ CAREECON Plusには、見積・請求書管理、案件別の売上・粗利管�
 - [建設業の見積書の書き方と項目 作成を効率化する方法](../construction-estimate-writing/)
 - [実行予算とは？作り方と、原価との違い・原価管理でのつながり](../execution-budget-basics/)
 - [解体・土木業者を顧客に持つ会社の方へ 現場の事務負担から入る建設DXの提案](../demolition-civil-partner-construction-dx/)
+- [公共工事の見積書の書き方 民間工事との違いと内訳の構成、作成でつまずきやすい点](../public-works-estimate-writing/)
 
 ## 参考情報
 
