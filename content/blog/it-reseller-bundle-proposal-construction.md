@@ -2,6 +2,7 @@
 title: IT商社・複合機販売店が既存商材に建設業向けツールを組み合わせて提案する考え方
 seo_title: IT商社・複合機販売店の組み合わせ提案｜CAREECON Plus
 date: 2026-12-17 00:10
+updated: 2026-12-24
 summary: 複合機やセキュリティ商材を扱うIT商社・販売店が、既存の商材に建設業向けの業務ツールを組み合わせて提案する考え方を整理します。顧客の月々の費用の見方、提案を進める順番、始める前に確認したい点を、販売店の視点で解説します。
 slug: it-reseller-bundle-proposal-construction
 category: パートナー営業
@@ -75,6 +76,7 @@ CAREECON Plusは、案件管理、原価管理、日報、工程表、写真管�
 - [複合機の販売会社が顧客の乗り換えを防ぐために 建設業の顧客に追加できる商材](../oa-copier-customer-switch-prevention/)
 - [IT商社・IT販売店が「なんでも相談される存在」になるには 建設業の現場業務まで広げる考え方](../it-reseller-consultation-window-construction/)
 - [OA機器・IT販売の次の一手 既存の建設業顧客からストック収益をつくる方法](../oa-it-stock-revenue/)
+- [小規模事業者の担当先を売上につなげるには 地場IT商社の小口顧客の回り方と提案の考え方](../it-reseller-small-accounts-revenue/)
 
 ## 参考情報
 
