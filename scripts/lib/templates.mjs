@@ -1,8 +1,8 @@
 // ブログのHTMLテンプレート（一覧・記事・固定ページ）。LPと同じヘッダー・フッター・CSSを使う。
 import { extractArticleFaq } from './seo.mjs';
-import { GROUP_ORDER, groupAnchor } from './linking.mjs';
+import { GROUP_ORDER, groupAnchor, AGENCY_HUB_LINKS, AGENCY_HUB_CATEGORY } from './linking.mjs';
 import { esc, jaDate, jsonForScript, truncate, ymdJst } from './util.mjs';
-import { gaTag, clarityTag, JUICER_TAG } from './tracking.mjs';
+import { gaTag, clarityTag, JUICER_TAG, articleContentGroup } from './tracking.mjs';
 
 export const SITE_NAME = 'CAREECON Plus 販売パートナープログラム';
 // プライバシーポリシー（全ページ・フォーム共通。固定ページ content/pages/privacy.md から /privacy/ に生成される）
@@ -54,7 +54,7 @@ function siteFooter(rootRel) {
 const TOP_SCRIPT = `<style>body:not(.page-home){scroll-behavior:auto}html{scroll-behavior:auto}</style>
 <script>(function(){try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward')return;if('scrollRestoration' in history)history.scrollRestoration='manual';function top(){if(!location.hash)window.scrollTo({top:0,left:0,behavior:'instant'})}top();document.addEventListener('DOMContentLoaded',top);window.addEventListener('load',top)}catch(e){}})();</script>`;
 
-function layout({ site, rootRel, title, description, canonicalRel, ogImage, ogType = 'website', jsonld = [], noindex = false, body, bodyClass = '', scripts = '', extraCss = [] }) {
+function layout({ site, rootRel, title, description, canonicalRel, ogImage, ogType = 'website', jsonld = [], noindex = false, body, bodyClass = '', scripts = '', extraCss = [], headMeta = '' }) {
   const canonical = canonicalRel !== undefined ? absUrl(site, canonicalRel) : '';
   const ld = jsonld.length ? `<script type="application/ld+json">\n${jsonForScript(jsonld.length === 1 ? jsonld[0] : { '@context': 'https://schema.org', '@graph': jsonld.map((j) => { const { '@context': _c, ...rest } = j; return rest; }) })}\n</script>` : '';
   return `<!DOCTYPE html>
@@ -63,7 +63,7 @@ function layout({ site, rootRel, title, description, canonicalRel, ogImage, ogTy
 <meta charset="utf-8">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+${headMeta}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#244EFF">
 ${noindex ? '<meta name="robots" content="noindex,follow">\n' : ''}${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n<link rel="alternate" type="application/rss+xml" title="${esc(SITE_NAME)} ガイド" href="${esc(absUrl(site, 'feed.xml'))}">\n` : ''}<link rel="icon" href="${rootRel}assets/images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="${rootRel}assets/images/favicon-32.png">
@@ -199,6 +199,11 @@ export function articlePage({ site, article, html, headings, related }) {
     ? `<section class="related" aria-labelledby="related-title"><h2 id="related-title">あわせて読みたい記事</h2><ul class="cards">\n${related.map((a) => card(a, rootRel)).join('\n')}\n</ul><p class="related-more">${article.group ? `<a href="${rootRel}blog/#${groupAnchor(article.group)}">「${esc(article.group)}」の記事をすべて見る <span aria-hidden="true">→</span></a>` : ''}<a href="${rootRel}blog/">パートナー検討ガイドの記事一覧 <span aria-hidden="true">→</span></a></p></section>`
     : '';
 
+  const hubs = article.category === AGENCY_HUB_CATEGORY ? AGENCY_HUB_LINKS.filter(([slug]) => slug !== article.slug) : [];
+  const hubHtml = hubs.length
+    ? `<aside class="hub-links" aria-labelledby="hub-links-title"><p class="hub-links-title" id="hub-links-title">代理店・販売パートナーを比べて検討している方へ</p><ul>${hubs.map(([slug, label]) => `<li><a href="../${slug}/">${esc(label)}</a></li>`).join('')}</ul></aside>`
+    : '';
+
   const body = `<main class="container">
   <nav class="breadcrumb" aria-label="パンくずリスト"><a href="${rootRel}">ホーム</a><span aria-hidden="true">›</span><a href="../">パートナー検討ガイド</a><span aria-hidden="true">›</span><span aria-current="page">${esc(truncate(article.title, 40))}</span></nav>
   <article class="article">
@@ -212,6 +217,7 @@ export function articlePage({ site, article, html, headings, related }) {
     <div class="prose">
 ${html}
     </div>
+    ${hubHtml}
   </article>
   ${relatedHtml}
 </main>
@@ -245,7 +251,7 @@ ${ctaBand(rootRel)}`;
         ],
       }]
     : [];
-  return layout({ site, rootRel, title, description, canonicalRel: rel, ogImage, ogType: 'article', jsonld: [posting, ...crumbs, ...faqLd], body, bodyClass: 'page-article', scripts: `<script src="${rootRel}assets/js/cta-track.js" defer></script>` });
+  return layout({ site, rootRel, title, description, canonicalRel: rel, ogImage, ogType: 'article', jsonld: [posting, ...crumbs, ...faqLd], body, bodyClass: 'page-article', headMeta: `<meta name="ga-content-group" content="${esc(articleContentGroup(article.category))}">\n`, scripts: `<script src="${rootRel}assets/js/cta-track.js" defer></script>` });
 }
 
 /** 固定ページ（プライバシーポリシーなど）。content/pages/*.md から生成 */

@@ -61,6 +61,17 @@ export const AUTO_LINK_RULES = [
   ['建設DX', 'what-is-construction-dx'],
 ];
 
+/**
+ * 代理店向け（category: パートナー営業）の全記事の本文の後に出す「代理店募集を比べる記事」へのリンク。
+ * 「代理店募集」「SaaS代理店募集」「販売パートナーとは」で検索されたときに評価を集めたいページ（ハブ）を指定する。
+ */
+export const AGENCY_HUB_LINKS = [
+  ['construction-agency-recruitment-comparison', '建設業向けの代理店募集の比べ方と、問い合わせ前に整理したいこと'],
+  ['saas-partner-selection', 'SaaS代理店募集の選び方 契約前に確認したい7つのポイント'],
+  ['sales-partner-recruitment-meaning', '販売パートナーとは 意味と代理店との違い、提携の形'],
+];
+export const AGENCY_HUB_CATEGORY = 'パートナー営業';
+
 const MAX_AUTO_LINKS = 3;
 
 /** <p> の文章中だけを対象に、最大3件までリンクを付ける（見出し・表・既存リンク・自分自身・既にリンク済みの記事は除く） */

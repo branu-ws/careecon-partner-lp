@@ -132,3 +132,6 @@ body{line-height:1.9;padding-bottom:0}.container{max-width:860px;padding:40px 32
 .guide-more[open]>summary .gm-close{display:inline}
 .guide-more[open]>summary{margin-bottom:24px}
 @media(max-width:620px){.guide-latest{padding:16px}.guide-latest li{flex-direction:column;gap:2px}}
+
+/* 代理店向け記事の「代理店募集を比べる記事」への導線 */
+.hub-links{margin:48px 0 0;padding:22px 24px;background:var(--pale);border:1px solid var(--line);border-radius:10px}.hub-links-title{margin:0 0 8px;font-size:16px;font-weight:800;line-height:1.8}.hub-links ul{margin:0;padding-left:1.3em}.hub-links li{margin:4px 0;font-size:15px;line-height:1.8}.hub-links a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
