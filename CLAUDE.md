@@ -39,3 +39,5 @@
 - 記事別OGP画像（`og.jpg`）はビルド時にタイトルから自動生成（`scripts/lib/ogimage.mjs`）。`cover:` を指定した記事はそちらを優先。ローカルでは `CHROMIUM_PATH=<chromeのパス>` を指定、`SKIP_OG=1` で省略できる。
 - `llms.txt` / `sitemap.xml` / `feed.xml` は自動生成。記事の `category` で llms.txt の見出しが分かれる。
 - LP（`index.html`）の「パートナー検討ガイド」枠は項目を増やさない（CVR低下を避ける）。記事への導線はブログ一覧・あわせて読みたい・本文リンクで作る。
+- 代理店向け記事（`category: パートナー営業`）の本文の後には、`scripts/lib/linking.mjs` の `AGENCY_HUB_LINKS`（代理店募集の比較・SaaS代理店募集の選び方・販売パートナーとは）への導線が自動で入る。ハブを変えるときはここを直す。
+- GA4 にはページごとに `content_group`（LP / ブログ一覧 / 記事_パートナー営業 / 記事_建設DX / 説明会 / 資料請求完了 / その他）を送る（`scripts/lib/tracking.mjs`）。`cta_click` にも付く。週次レポートで代理店向けと建設会社向けの流入を分けて見るために使う。

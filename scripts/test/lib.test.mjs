@@ -8,7 +8,7 @@ import { createAssetStore, sniffImage } from '../lib/assets.mjs';
 import { firstParagraphText, renderMarkdown } from '../lib/markdown.mjs';
 import { buildLandingJsonLd, buildLlmsTxt, buildRobots, extractFaq } from '../lib/seo.mjs';
 import { buildSitemap } from '../lib/seo.mjs';
-import { gaTag, injectGa, isValidGaId, clarityTag, injectClarity, isValidClarityId } from '../lib/tracking.mjs';
+import { gaTag, injectGa, isValidGaId, clarityTag, injectClarity, isValidClarityId, articleContentGroup } from '../lib/tracking.mjs';
 import { esc, safeUrl, toSlug } from '../lib/util.mjs';
 import { buildBlog, buildPages } from '../build.mjs';
 import { thanksPage, webinarPage } from '../lib/templates.mjs';
@@ -43,6 +43,9 @@ test('tracking: GA の形式チェックと差し込み（重複させない）'
   const once = injectGa('<head></head>', 'G-ABC1234567');
   assert.match(once, /gtag\/js\?id=G-ABC1234567/);
   assert.equal(injectGa(once, 'G-ABC1234567'), once);
+  assert.match(once, /content_group:/);
+  assert.equal(articleContentGroup('パートナー営業'), '記事_パートナー営業');
+  assert.equal(articleContentGroup(''), '記事_その他');
 });
 
 test('tracking: Clarity の形式チェックと差し込み（重複させない）', () => {
