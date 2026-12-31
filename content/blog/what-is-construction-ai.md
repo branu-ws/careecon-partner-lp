@@ -7,7 +7,6 @@ slug: what-is-construction-ai
 category: 建設DX
 group: 建設DXの基礎
 tags: [建設AI, 建設AX, 建設DX, 中小企業]
-draft: true
 ---
 
 建設AIとは、建設業の業務にAIを使うことを指す言い方で、使われるAIには文章や画像をつくる生成AIと、画像や数値を読み取って判断を助けるAIなどがあります。中小建設会社は、まず文章や情報の下書きなど、人が確認しやすい業務から検討するのが基本です。
