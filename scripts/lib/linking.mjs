@@ -57,6 +57,9 @@ export const AUTO_LINK_RULES = [
   ['代理販売型', 'referral-vs-reseller-partner-choice'],
   ['代理販売', 'reseller-sales-model-construction-saas'],
   ['BRANU AXIS', 'branu-axis-construction-ax'],
+  ['ブルーカラービリオネア', 'blue-collar-billionaire-construction'],
+  ['工務店のAX', 'builder-ax-ai-use'],
+  ['建設AIとは', 'what-is-construction-ai'],
   ['建設AX', 'what-is-construction-ax'],
   ['建設DX', 'what-is-construction-dx'],
 ];
